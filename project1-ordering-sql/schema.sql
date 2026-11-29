@@ -1,3 +1,7 @@
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 /* =====================================================================
    Проєкт №1 — Контекст «Замовлення» (Ordering)
    СУБД: SQL Server 2019+        Доступ з коду: ADO.NET + Dapper (Лаб. 02)
@@ -135,7 +139,7 @@ IF OBJECT_ID(N'ord.Orders', N'U') IS NULL
 CREATE TABLE ord.Orders
 (
     Id              BIGINT         IDENTITY(1,1) NOT NULL,
-    OrderNumber     NVARCHAR(20)   NOT NULL,
+    OrderNumber     NVARCHAR(32)   NOT NULL,
     CustomerId      BIGINT         NOT NULL,                 -- FK у таблиці на боці «багатьох» → 1:N
     StatusId        TINYINT        NOT NULL CONSTRAINT DF_Orders_StatusId DEFAULT (1),
     OrderDate       DATETIME2(3)   NOT NULL CONSTRAINT DF_Orders_OrderDate DEFAULT SYSUTCDATETIME(),

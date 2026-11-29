@@ -1,3 +1,7 @@
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 /* =====================================================================
    Проєкт №2 — Контекст «Каталог» (Catalog)
    СУБД: SQL Server 2019+        Доступ з коду: EF Core Code First (Лаб. 03)

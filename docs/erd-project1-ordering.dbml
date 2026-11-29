@@ -41,7 +41,7 @@ Table OrderStatusTransitions {
 
 Table Orders {
   Id bigint [pk, increment]
-  OrderNumber nvarchar(20) [not null, unique]
+  OrderNumber nvarchar(32) [not null, unique]
   CustomerId bigint [not null, note: 'FK на боці «багатьох» -> 1:N']
   StatusId tinyint [not null]
   OrderDate datetime2 [not null]
