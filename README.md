@@ -9,6 +9,7 @@
 | №02 | [`lab-02`](../../tree/lab-02) | Тришарова архітектура на ADO.NET та Dapper (DAL → BLL → Web/API, Unit of Work, Aspire) |
 | №03 | [`lab-03`](../../tree/lab-03) | Тришарова архітектура на EF Core (Code First, Repository/UoW, специфікації) |
 | №04 | [`lab-04`](../../tree/lab-04) | Clean Architecture, CQRS з MediatR і MongoDB (Value Objects, pipeline behaviors) |
+| №05 | [`lab-05`](../../tree/lab-05) | Мікросервісна платформа на .NET Aspire: AppHost, ServiceDefaults, YARP Gateway, Aggregator, OpenTelemetry |
 
 Гілка `main` містить лише цей опис і каркас репозиторію: завдяки цьому діапазон
 комітів кожної лабораторної (від точки відгалуження до останнього коміту гілки)
