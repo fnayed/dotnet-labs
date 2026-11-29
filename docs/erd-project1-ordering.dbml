@@ -1,0 +1,121 @@
+// ERD Проєкту №1 — контекст «Замовлення» (ElectroShop_Ordering)
+// Вставити вміст файлу на https://dbdiagram.io/d  → отримаєте діаграму.
+
+Project ElectroShop_Ordering {
+  database_type: 'SQL Server'
+  Note: 'Контекст Замовлення. Жодного FK за межі цієї бази.'
+}
+
+Table Customers {
+  Id bigint [pk, increment]
+  Email nvarchar(256) [not null, unique, note: 'UNIQUE серед IsDeleted = 0']
+  FullName nvarchar(200) [not null]
+  CreatedAt datetime2 [not null]
+  CreatedBy nvarchar(100) [not null]
+  UpdatedAt datetime2
+  UpdatedBy nvarchar(100)
+  IsDeleted bit [not null, default: 0]
+  RowVer rowversion [note: 'оптимістична конкурентність']
+}
+
+Table CustomerProfiles {
+  CustomerId bigint [pk, note: 'PK = FK -> зв’язок 1:1']
+  Phone nvarchar(32)
+  ShippingAddress nvarchar(400) [not null]
+  City nvarchar(100) [not null]
+  PostalCode nvarchar(16)
+  MarketingOptIn bit [not null, default: 0]
+  RowVer rowversion
+}
+
+Table OrderStatuses {
+  Id tinyint [pk]
+  Code nvarchar(30) [not null, unique]
+  IsFinal bit [not null, default: 0]
+}
+
+Table OrderStatusTransitions {
+  FromStatusId tinyint [pk]
+  ToStatusId tinyint [pk]
+}
+
+Table Orders {
+  Id bigint [pk, increment]
+  OrderNumber nvarchar(20) [not null, unique]
+  CustomerId bigint [not null, note: 'FK на боці «багатьох» -> 1:N']
+  StatusId tinyint [not null]
+  OrderDate datetime2 [not null]
+  PaidAt datetime2
+  ShippedAt datetime2
+  ShippingAddress nvarchar(400) [not null]
+  TotalAmount decimal(18,2) [not null]
+  DiscountAmount decimal(18,2) [not null]
+  IsDeleted bit [not null, default: 0]
+  RowVer rowversion
+  Indexes {
+    (CustomerId, StatusId, OrderDate) [name: 'IX_Orders_Customer_Status_Date']
+  }
+}
+
+Table OrderItems {
+  Id bigint [pk, increment]
+  OrderId bigint [not null]
+  ProductId bigint [not null, note: 'посилання на БД Каталогу — БЕЗ FK']
+  ProductName nvarchar(200) [not null, note: 'ЗНІМОК на момент замовлення']
+  UnitPrice decimal(18,2) [not null, note: 'ЗНІМОК на момент замовлення']
+  Quantity int [not null]
+  LineTotal decimal(18,2) [note: 'обчислюваний стовпець']
+}
+
+Table Promotions {
+  Id int [pk, increment]
+  Code nvarchar(32) [not null, unique]
+  DiscountPct decimal(5,2) [not null]
+  ValidFrom date [not null]
+  ValidTo date [not null]
+  IsDeleted bit [not null, default: 0]
+}
+
+Table OrderPromotions {
+  OrderId bigint [pk]
+  PromotionId int [pk]
+  AppliedAt datetime2 [not null, note: 'власне поле проміжної таблиці']
+  DiscountAmount decimal(18,2) [not null, note: 'власне поле проміжної таблиці']
+}
+
+Table OrderStatusHistory {
+  Id bigint [pk, increment]
+  OrderId bigint [not null]
+  FromStatusId tinyint
+  ToStatusId tinyint [not null]
+  ChangedAt datetime2 [not null]
+  ChangedBy nvarchar(100) [not null]
+  Reason nvarchar(400)
+}
+
+Table CatalogProductsReplica {
+  Id bigint [pk, note: 'той самий Id, що в БД Каталогу; НЕ IDENTITY']
+  Sku nvarchar(64) [not null, unique]
+  Name nvarchar(200) [not null, note: 'копія для читання (подія ProductChanged)']
+  BrandName nvarchar(100)
+  Price decimal(18,2) [not null]
+  IsActive bit [not null, default: 1]
+  SourceVersion bigint [not null]
+  SyncedAt datetime2 [not null]
+}
+
+// --- зв'язки всередині бази (суцільні FK) ---
+Ref: CustomerProfiles.CustomerId - Customers.Id            // 1:1
+Ref: Orders.CustomerId > Customers.Id                      // 1:N
+Ref: Orders.StatusId > OrderStatuses.Id                    // N:1 довідник
+Ref: OrderItems.OrderId > Orders.Id                        // 1:N (cascade)
+Ref: OrderPromotions.OrderId > Orders.Id                   // M:N, перша половина
+Ref: OrderPromotions.PromotionId > Promotions.Id           // M:N, друга половина
+Ref: OrderStatusTransitions.FromStatusId > OrderStatuses.Id
+Ref: OrderStatusTransitions.ToStatusId > OrderStatuses.Id
+Ref: OrderStatusHistory.OrderId > Orders.Id
+Ref: OrderStatusHistory.ToStatusId > OrderStatuses.Id
+
+// УВАГА: зв'язку OrderItems.ProductId -> Catalog.Products.Id НЕМАЄ і бути
+// не може — це міжсервісне логічне посилання (на схемі позначається
+// пунктиром), цілісність перевіряє прикладний код.

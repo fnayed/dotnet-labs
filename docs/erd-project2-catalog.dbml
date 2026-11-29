@@ -1,0 +1,76 @@
+// ERD Проєкту №2 — контекст «Каталог» (ElectroShop_Catalog)
+// Вставити вміст файлу на https://dbdiagram.io/d
+
+Project ElectroShop_Catalog {
+  database_type: 'SQL Server'
+  Note: 'Контекст Каталог (EF Core Code First). Жодного FK за межі бази.'
+}
+
+Table Brands {
+  Id int [pk, increment]
+  Name nvarchar(100) [not null, unique]
+  Country nvarchar(60)
+  IsDeleted bit [not null, default: 0]
+  RowVer rowversion
+}
+
+Table Categories {
+  Id int [pk, increment]
+  Name nvarchar(120) [not null]
+  Slug nvarchar(140) [not null, unique]
+  ParentCategoryId int [note: 'FK сама на себе -> ієрархія 1:N']
+  IsDeleted bit [not null, default: 0]
+  RowVer rowversion
+}
+
+Table Products {
+  Id bigint [pk, increment]
+  Sku nvarchar(64) [not null, unique]
+  Name nvarchar(200) [not null, note: 'ВЛАСНИК даних — цей сервіс']
+  Price decimal(18,2) [not null, note: 'CHECK Price > 0']
+  StockQuantity int [not null]
+  BrandId int [not null, note: 'FK -> 1:N']
+  IsActive bit [not null, default: 1]
+  AverageRating decimal(3,2) [note: 'копія для читання з сервісу Відгуків']
+  ReviewsCount int [not null, default: 0, note: 'копія для читання з сервісу Відгуків']
+  IsDeleted bit [not null, default: 0]
+  RowVer rowversion [note: 'оптимістична конкурентність']
+  Indexes {
+    (BrandId, Price) [name: 'IX_Products_Brand_Price']
+    Name [name: 'IX_Products_Name']
+  }
+}
+
+Table ProductDetails {
+  ProductId bigint [pk, note: 'PK = FK -> зв’язок 1:1']
+  Description nvarchar(max)
+  WeightGrams int
+  WarrantyMon tinyint [not null, default: 12]
+  SpecsJson nvarchar(max) [note: 'CHECK ISJSON = 1']
+  RowVer rowversion
+}
+
+Table ProductImages {
+  Id bigint [pk, increment]
+  ProductId bigint [not null]
+  Url nvarchar(400) [not null]
+  Alt nvarchar(200)
+  SortOrder int [not null, default: 0]
+  IsPrimary bit [not null, default: 0, note: 'фільтрований UNIQUE: одне головне фото']
+}
+
+Table ProductCategories {
+  ProductId bigint [pk]
+  CategoryId int [pk]
+  AddedAt datetime2 [not null, note: 'ВЛАСНЕ поле проміжної сутності M:N']
+  AddedBy nvarchar(100) [not null]
+  IsPrimary bit [not null, default: 0]
+  SortOrder int [not null, default: 0]
+}
+
+Ref: Products.BrandId > Brands.Id                          // 1:N
+Ref: ProductDetails.ProductId - Products.Id                // 1:1
+Ref: ProductImages.ProductId > Products.Id                 // 1:N (cascade)
+Ref: ProductCategories.ProductId > Products.Id             // M:N
+Ref: ProductCategories.CategoryId > Categories.Id          // M:N
+Ref: Categories.ParentCategoryId > Categories.Id           // 1:N (self)
