@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    ПРАВИЛО ЗАЛЕЖНОСТЕЙ: Domain не посилається на жоден інший проєкт рішення.
+    Єдина зовнішня залежність — MongoDB.Bson (лише тип ObjectId), БЕЗ драйвера
+    доступу до бази: MongoDB.Driver підключає тільки Infrastructure.
+  -->
+  <ItemGroup>
+    <PackageReference Include="MongoDB.Bson" Version="3.1.0" />
+  </ItemGroup>
+
+</Project>

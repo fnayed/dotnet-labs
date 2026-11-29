@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+// Контракт сервісу Каталогу для внутрішніх викликів інших сервісів.
+// УВАГА: номери полів (field numbers) після публікації не змінюються —
+// саме вони, а не імена, визначають бінарний формат повідомлення.
+package catalog;
+
+option csharp_namespace = "ElectroShop.Catalog.Grpc";
+
+// Читання даних каталогу для внутрішніх сервісів.
+service CatalogService {
+  // Повертає один товар; якщо товару немає — статус NOT_FOUND.
+  rpc GetProduct (GetProductRequest) returns (ProductReply);
+
+  // Повертає кілька товарів одним викликом (для Aggregator).
+  rpc GetProducts (GetProductsRequest) returns (ProductsReply);
+
+  // Довідник категорій.
+  rpc GetCategories (GetCategoriesRequest) returns (CategoriesReply);
+}
+
+message GetProductRequest {
+  int64 id = 1;
+}
+
+message GetProductsRequest {
+  repeated int64 ids = 1;
+}
+
+message GetCategoriesRequest {
+  // Порожній запит — лишаємо повідомлення для майбутніх фільтрів.
+  bool only_root = 1;
+}
+
+message ProductReply {
+  int64 id = 1;
+  string sku = 2;
+  string name = 3;
+  // Для грошей у production краще окреме повідомлення з units/nanos.
+  double price = 4;
+  int32 stock_quantity = 5;
+  string brand_name = 6;
+  bool is_active = 7;
+  double average_rating = 8;
+  int32 reviews_count = 9;
+}
+
+message ProductsReply {
+  repeated ProductReply products = 1;
+}
+
+message CategoryReply {
+  int32 id = 1;
+  string name = 2;
+  string slug = 3;
+  int32 parent_category_id = 4;
+}
+
+message CategoriesReply {
+  repeated CategoryReply categories = 1;
+}

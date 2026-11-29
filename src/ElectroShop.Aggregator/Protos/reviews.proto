@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+// Контракт сервісу Відгуків для внутрішніх викликів.
+package reviews;
+
+option csharp_namespace = "ElectroShop.Reviews.Grpc";
+
+service ReviewsService {
+  // Відгуки на товар (для картки замовлення в Aggregator).
+  rpc GetProductReviews (GetProductReviewsRequest) returns (ReviewsReply);
+
+  // Середній рейтинг товару (aggregation pipeline MongoDB).
+  rpc GetProductRating (GetProductRatingRequest) returns (ProductRatingReply);
+}
+
+message GetProductReviewsRequest {
+  int64 product_id = 1;
+  int32 page_size = 2;
+  string status = 3;              // Published / Pending / Rejected
+}
+
+message GetProductRatingRequest {
+  int64 product_id = 1;
+}
+
+message ReviewReply {
+  string id = 1;                  // ObjectId рядком
+  int64 product_id = 2;
+  string author_name = 3;
+  int32 rating = 4;
+  string text = 5;
+  string created_at = 6;          // ISO-8601
+}
+
+message ReviewsReply {
+  repeated ReviewReply reviews = 1;
+}
+
+message ProductRatingReply {
+  int64 product_id = 1;
+  string product_name = 2;
+  double average_rating = 3;
+  int64 reviews_count = 4;
+}
