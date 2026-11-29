@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+// Контракт сервісу Замовлень для внутрішніх викликів.
+package orders;
+
+option csharp_namespace = "ElectroShop.Ordering.Grpc";
+
+service OrdersService {
+  // Замовлення з позиціями; відсутнє замовлення → NOT_FOUND.
+  rpc GetOrder (GetOrderRequest) returns (OrderReply);
+
+  // Історія змін статусу.
+  rpc GetOrderHistory (GetOrderRequest) returns (OrderHistoryReply);
+}
+
+message GetOrderRequest {
+  int64 id = 1;
+}
+
+message OrderItemReply {
+  int64 product_id = 1;
+  // Знімок назви й ціни на момент замовлення (політика дублювання з Лаб. 01).
+  string product_name = 2;
+  double unit_price = 3;
+  int32 quantity = 4;
+  double line_total = 5;
+}
+
+message OrderReply {
+  int64 id = 1;
+  string order_number = 2;
+  int64 customer_id = 3;
+  string status = 4;
+  string order_date = 5;          // ISO-8601
+  double total_amount = 6;
+  double discount_amount = 7;
+  double payable_amount = 8;
+  repeated OrderItemReply items = 9;
+}
+
+message OrderStatusChangeReply {
+  string from_status = 1;
+  string to_status = 2;
+  string changed_at = 3;
+  string changed_by = 4;
+  string reason = 5;
+}
+
+message OrderHistoryReply {
+  repeated OrderStatusChangeReply changes = 1;
+}
