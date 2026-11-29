@@ -1,0 +1,14 @@
+name: electroshop-keycloak
+runtime: dotnet
+description: >
+  Infrastructure as Code для Keycloak: realm DevRealmDrivers, resource servers
+  (orders-api, products-api, payments-api), ролі admin/manager/user/guest,
+  clients для Authorization Code і Client Credentials, тестові користувачі.
+
+config:
+  keycloak:url:
+    description: Адреса Keycloak
+    default: http://localhost:8080
+  keycloak:clientId:
+    description: Адмінський client для provisioning
+    default: admin-cli

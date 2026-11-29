@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Duende IdentityServer потребує комерційної ліцензії для production
+      (починаючи з v5). Є безкоштовна Community Edition для організацій і
+      фізичних осіб із доходом < 1 млн USD на рік — її достатньо для цієї
+      роботи. Без ключа сервер працює в development-режимі з обмеженнями.
+    -->
+    <PackageReference Include="Duende.IdentityServer" Version="7.1.0" />
+    <PackageReference Include="Duende.IdentityServer.AspNetIdentity" Version="7.1.0" />
+    <PackageReference Include="Duende.IdentityServer.EntityFramework" Version="7.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ElectroShop.ServiceDefaults\ElectroShop.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>
