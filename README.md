@@ -10,6 +10,7 @@
 | №03 | [`lab-03`](../../tree/lab-03) | Тришарова архітектура на EF Core (Code First, Repository/UoW, специфікації) |
 | №04 | [`lab-04`](../../tree/lab-04) | Clean Architecture, CQRS з MediatR і MongoDB (Value Objects, pipeline behaviors) |
 | №05 | [`lab-05`](../../tree/lab-05) | Мікросервісна платформа на .NET Aspire: AppHost, ServiceDefaults, YARP Gateway, Aggregator, OpenTelemetry |
+| №06 | [`lab-06`](../../tree/lab-06) | gRPC та кешування: Redis, дворівневий кеш L1/L2, .proto-контракти, Aggregator на gRPC |
 
 Гілка `main` містить лише цей опис і каркас репозиторію: завдяки цьому діапазон
 комітів кожної лабораторної (від точки відгалуження до останнього коміту гілки)
