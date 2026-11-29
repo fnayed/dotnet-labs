@@ -11,6 +11,9 @@
 | №04 | [`lab-04`](../../tree/lab-04) | Clean Architecture, CQRS з MediatR і MongoDB (Value Objects, pipeline behaviors) |
 | №05 | [`lab-05`](../../tree/lab-05) | Мікросервісна платформа на .NET Aspire: AppHost, ServiceDefaults, YARP Gateway, Aggregator, OpenTelemetry |
 | №06 | [`lab-06`](../../tree/lab-06) | gRPC та кешування: Redis, дворівневий кеш L1/L2, .proto-контракти, Aggregator на gRPC |
+| №07 | [`lab-07`](../../tree/lab-07) | Резильєнтність, бізнес-метрики та health checks (Polly, Meter API, liveness/readiness) |
+| №08 | [`lab-08`](../../tree/lab-08) | Асинхронна подієва архітектура з RabbitMQ (domain events, DLQ, ідемпотентність) |
+| №09 | [`lab-09`](../../tree/lab-09) | Автентифікація та авторизація: ASP.NET Identity + JWT, Duende IdentityServer, Keycloak + Pulumi |
 
 Гілка `main` містить лише цей опис і каркас репозиторію: завдяки цьому діапазон
 комітів кожної лабораторної (від точки відгалуження до останнього коміту гілки)
