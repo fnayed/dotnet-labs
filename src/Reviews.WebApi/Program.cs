@@ -1,0 +1,91 @@
+using System.Reflection;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using Reviews.Application;
+using Reviews.Infrastructure;
+using Reviews.Infrastructure.Configuration;
+using Reviews.Infrastructure.Seeding;
+using Reviews.WebApi.Infrastructure;
+using Serilog;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, services, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .ReadFrom.Services(services)
+    .Enrich.FromLogContext());
+
+// --- Кожен шар реєструє себе власним методом розширення ---------------------
+builder.Services.AddApplication();                               // MediatR + behaviors + валідатори
+builder.Services.AddInfrastructure(builder.Configuration);       // MongoDB, репозиторії, запити
+builder.Services.AddAutoMapper(Assembly.GetExecutingAssembly()); // профілі Presentation
+
+// --- Централізована обробка помилок (включно з MongoDB-винятками) -----------
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+builder.Services.AddControllers();
+
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var problem = new ValidationProblemDetails(context.ModelState)
+        {
+            Status = StatusCodes.Status400BadRequest,
+            Title = "Помилка валідації запиту",
+            Type = "https://httpstatuses.io/400",
+            Instance = $"{context.HttpContext.Request.Method} {context.HttpContext.Request.Path}"
+        };
+        problem.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
+        return new BadRequestObjectResult(problem) { ContentTypes = { "application/problem+json" } };
+    };
+});
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    {
+        Title = "ElectroShop Reviews API",
+        Version = "v1",
+        Description = "Мікросервіс відгуків (Лаб. 04): Clean Architecture, CQRS з MediatR, MongoDB."
+    });
+
+    var xmlPath = Path.Combine(AppContext.BaseDirectory,
+        $"{Assembly.GetExecutingAssembly().GetName().Name}.xml");
+    if (File.Exists(xmlPath))
+        options.IncludeXmlComments(xmlPath);
+});
+
+var app = builder.Build();
+
+// --- Старт: індекси MongoDB + ідемпотентний сідінг --------------------------
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var settings = scope.ServiceProvider.GetRequiredService<IOptions<MongoDbSettings>>().Value;
+
+    await scope.ServiceProvider.GetRequiredService<IIndexCreationService>().CreateIndexesAsync();
+
+    if (settings.SeedData)
+        await scope.ServiceProvider.GetRequiredService<IDataSeeder>().SeedAsync();
+}
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.UseSerilogRequestLogging();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "ElectroShop Reviews API v1");
+        options.DocumentTitle = "ElectroShop Reviews API";
+    });
+}
+
+app.MapControllers();
+app.MapGet("/health", () => Results.Ok(new { status = "Healthy" })).ExcludeFromDescription();
+
+app.Run();
