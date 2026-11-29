@@ -1,0 +1,133 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34723.18
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Platform", "Platform", "{A0000000-0000-4000-A000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{A0000000-0000-4000-A000-000000000002}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.AppHost", "src\ElectroShop.AppHost\ElectroShop.AppHost.csproj", "{B0000000-0000-4000-A000-000000000001}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.ServiceDefaults", "src\ElectroShop.ServiceDefaults\ElectroShop.ServiceDefaults.csproj", "{B0000000-0000-4000-A000-000000000002}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Gateway", "src\ElectroShop.Gateway\ElectroShop.Gateway.csproj", "{B0000000-0000-4000-A000-000000000003}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Aggregator", "src\ElectroShop.Aggregator\ElectroShop.Aggregator.csproj", "{B0000000-0000-4000-A000-000000000004}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Ordering.Domain", "src\Services\Orders\ElectroShop.Ordering.Domain\ElectroShop.Ordering.Domain.csproj", "{C0000000-0000-4000-A000-000000000001}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Ordering.Dal", "src\Services\Orders\ElectroShop.Ordering.Dal\ElectroShop.Ordering.Dal.csproj", "{C0000000-0000-4000-A000-000000000002}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Ordering.Bll", "src\Services\Orders\ElectroShop.Ordering.Bll\ElectroShop.Ordering.Bll.csproj", "{C0000000-0000-4000-A000-000000000003}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Ordering.Api", "src\Services\Orders\ElectroShop.Ordering.Api\ElectroShop.Ordering.Api.csproj", "{C0000000-0000-4000-A000-000000000004}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Catalog.Domain", "src\Services\Catalog\ElectroShop.Catalog.Domain\ElectroShop.Catalog.Domain.csproj", "{D0000000-0000-4000-A000-000000000001}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Catalog.Dal", "src\Services\Catalog\ElectroShop.Catalog.Dal\ElectroShop.Catalog.Dal.csproj", "{D0000000-0000-4000-A000-000000000002}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Catalog.Bll", "src\Services\Catalog\ElectroShop.Catalog.Bll\ElectroShop.Catalog.Bll.csproj", "{D0000000-0000-4000-A000-000000000003}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElectroShop.Catalog.Api", "src\Services\Catalog\ElectroShop.Catalog.Api\ElectroShop.Catalog.Api.csproj", "{D0000000-0000-4000-A000-000000000004}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Reviews.Domain", "src\Services\Reviews\Reviews.Domain\Reviews.Domain.csproj", "{E0000000-0000-4000-A000-000000000001}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Reviews.Application", "src\Services\Reviews\Reviews.Application\Reviews.Application.csproj", "{E0000000-0000-4000-A000-000000000002}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Reviews.Infrastructure", "src\Services\Reviews\Reviews.Infrastructure\Reviews.Infrastructure.csproj", "{E0000000-0000-4000-A000-000000000003}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Reviews.WebApi", "src\Services\Reviews\Reviews.WebApi\Reviews.WebApi.csproj", "{E0000000-0000-4000-A000-000000000004}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B0000000-0000-4000-A000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0000000-0000-4000-A000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0000000-0000-4000-A000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0000000-0000-4000-A000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0000000-0000-4000-A000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0000000-0000-4000-A000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0000000-0000-4000-A000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0000000-0000-4000-A000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0000000-0000-4000-A000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0000000-0000-4000-A000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0000000-0000-4000-A000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0000000-0000-4000-A000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0000000-0000-4000-A000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0000000-0000-4000-A000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0000000-0000-4000-A000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0000000-0000-4000-A000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0000000-0000-4000-A000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0000000-0000-4000-A000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0000000-0000-4000-A000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0000000-0000-4000-A000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0000000-0000-4000-A000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0000000-0000-4000-A000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0000000-0000-4000-A000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0000000-0000-4000-A000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0000000-0000-4000-A000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0000000-0000-4000-A000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0000000-0000-4000-A000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0000000-0000-4000-A000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0000000-0000-4000-A000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0000000-0000-4000-A000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0000000-0000-4000-A000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0000000-0000-4000-A000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D0000000-0000-4000-A000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0000000-0000-4000-A000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0000000-0000-4000-A000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0000000-0000-4000-A000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D0000000-0000-4000-A000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0000000-0000-4000-A000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0000000-0000-4000-A000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0000000-0000-4000-A000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D0000000-0000-4000-A000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0000000-0000-4000-A000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0000000-0000-4000-A000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0000000-0000-4000-A000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D0000000-0000-4000-A000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0000000-0000-4000-A000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0000000-0000-4000-A000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0000000-0000-4000-A000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0000000-0000-4000-A000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0000000-0000-4000-A000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0000000-0000-4000-A000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0000000-0000-4000-A000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0000000-0000-4000-A000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0000000-0000-4000-A000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0000000-0000-4000-A000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0000000-0000-4000-A000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0000000-0000-4000-A000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0000000-0000-4000-A000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0000000-0000-4000-A000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0000000-0000-4000-A000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0000000-0000-4000-A000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0000000-0000-4000-A000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0000000-0000-4000-A000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0000000-0000-4000-A000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B0000000-0000-4000-A000-000000000001} = {A0000000-0000-4000-A000-000000000001}
+		{B0000000-0000-4000-A000-000000000002} = {A0000000-0000-4000-A000-000000000001}
+		{B0000000-0000-4000-A000-000000000003} = {A0000000-0000-4000-A000-000000000001}
+		{B0000000-0000-4000-A000-000000000004} = {A0000000-0000-4000-A000-000000000001}
+		{C0000000-0000-4000-A000-000000000001} = {A0000000-0000-4000-A000-000000000002}
+		{C0000000-0000-4000-A000-000000000002} = {A0000000-0000-4000-A000-000000000002}
+		{C0000000-0000-4000-A000-000000000003} = {A0000000-0000-4000-A000-000000000002}
+		{C0000000-0000-4000-A000-000000000004} = {A0000000-0000-4000-A000-000000000002}
+		{D0000000-0000-4000-A000-000000000001} = {A0000000-0000-4000-A000-000000000002}
+		{D0000000-0000-4000-A000-000000000002} = {A0000000-0000-4000-A000-000000000002}
+		{D0000000-0000-4000-A000-000000000003} = {A0000000-0000-4000-A000-000000000002}
+		{D0000000-0000-4000-A000-000000000004} = {A0000000-0000-4000-A000-000000000002}
+		{E0000000-0000-4000-A000-000000000001} = {A0000000-0000-4000-A000-000000000002}
+		{E0000000-0000-4000-A000-000000000002} = {A0000000-0000-4000-A000-000000000002}
+		{E0000000-0000-4000-A000-000000000003} = {A0000000-0000-4000-A000-000000000002}
+		{E0000000-0000-4000-A000-000000000004} = {A0000000-0000-4000-A000-000000000002}
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,67 @@
+// AppHost — оркестратор усієї платформи. Бізнес-логіки тут немає: лише опис
+// ресурсів, їхніх залежностей і порядку запуску.
+//
+//   БД (контейнери) → мікросервіси → Aggregator → Gateway
+
+var builder = DistributedApplication.CreateBuilder(args);
+
+// --- Параметр-секрет: пароль SQL Server не зашивається у відкритий код ------
+// Значення задається через `dotnet user-secrets set Parameters:sql-password "<...>"`
+// у проєкті AppHost або вводиться в Dashboard під час першого запуску.
+var sqlPassword = builder.AddParameter("sql-password", secret: true);
+
+// --- Контейнери баз даних із ПОСТІЙНИМ сховищем ----------------------------
+// Без WithDataVolume() дані губилися б при кожному перезапуску.
+var sql = builder.AddSqlServer("sql", password: sqlPassword, port: 11433)
+                 .WithDataVolume("electroshop-sql-data")
+                 .WithLifetime(ContainerLifetime.Persistent);
+
+var mongo = builder.AddMongoDB("mongo", port: 27017)
+                   .WithDataVolume("electroshop-mongo-data")
+                   .WithLifetime(ContainerLifetime.Persistent);
+
+// Імена баз збігаються з іменами рядків підключення, які сервіси вже читають
+// з конфігурації (Лаб. 02–04), тому код сервісів змінювати не довелося.
+var ordersDb = sql.AddDatabase("OrderingDb", databaseName: "ElectroShop_Ordering");   // Лаб. 02
+var catalogDb = sql.AddDatabase("CatalogDb", databaseName: "ElectroShop_Catalog");    // Лаб. 03
+var reviewsDb = mongo.AddDatabase("ReviewsDb", databaseName: "electroshop_reviews");  // Лаб. 04
+
+// --- Мікросервіси ----------------------------------------------------------
+// Ім'я ресурсу (orders-api) стає логічним іменем для service discovery
+// замість localhost:port; порти призначає Aspire.
+var ordersApi = builder.AddProject<Projects.ElectroShop_Ordering_Api>("orders-api")
+                       .WithReference(ordersDb)      // → ConnectionStrings:OrderingDb
+                       .WaitFor(ordersDb)            // не стартує, доки база не готова
+                       .WithExternalHttpEndpoints();
+
+var catalogApi = builder.AddProject<Projects.ElectroShop_Catalog_Api>("catalog-api")
+                        .WithReference(catalogDb)    // → ConnectionStrings:CatalogDb
+                        .WaitFor(catalogDb)
+                        .WithExternalHttpEndpoints();
+
+var reviewsApi = builder.AddProject<Projects.Reviews_WebApi>("reviews-api")
+                        .WithReference(reviewsDb)    // → ConnectionStrings:ReviewsDb
+                        .WaitFor(reviewsDb)
+                        .WithExternalHttpEndpoints();
+
+// --- Aggregator: звертається до сервісів за логічними іменами ---------------
+var aggregator = builder.AddProject<Projects.ElectroShop_Aggregator>("aggregator")
+                        .WithReference(ordersApi)
+                        .WithReference(catalogApi)
+                        .WithReference(reviewsApi)
+                        .WaitFor(ordersApi)
+                        .WaitFor(catalogApi)
+                        .WaitFor(reviewsApi)
+                        .WithExternalHttpEndpoints();
+
+// --- Gateway: єдина точка входу з фіксованим портом -------------------------
+builder.AddProject<Projects.ElectroShop_Gateway>("gateway")
+       .WithReference(ordersApi)
+       .WithReference(catalogApi)
+       .WithReference(reviewsApi)
+       .WithReference(aggregator)
+       .WaitFor(aggregator)
+       .WithHttpEndpoint(port: 5000, name: "public")   // фіксований порт для клієнтів
+       .WithExternalHttpEndpoints();
+
+builder.Build().Run();
